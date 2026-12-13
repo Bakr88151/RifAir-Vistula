@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administration | RifAir</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+
+<body>
+
+    <div class="admin-container">
+
+        <header class="admin-header">
+            <div class="header-content">
+                <div>
+                    <span class="admin-label">ADMINISTRATION</span>
+                    <h1>Dashboard</h1>
+                    <p>Manage and oversee your airline platform.</p>
+                </div>
+
+                <a href="{{ url_for('index') }}" class="back-link">
+                    ← Back to website
+                </a>
+            </div>
+        </header>
+
+        <main class="admin-main">
+
+            <section class="welcome-section">
+                <h2>Management Center</h2>
+                <p>
+                    Select a section below to access its management
+                    functionalities.
+                </p>
+            </section>
+
+            <section class="admin-grid">
+
+                <!-- Users -->
+                <a href="/admin/users" class="admin-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M20 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Users</h3>
+                        <p>
+                            View and manage registered users and
+                            their account information.
+                        </p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Manage users</span>
+                        <span class="arrow">→</span>
+                    </div>
+                </a>
+
+                <!-- Airports -->
+                <a href="/admin/airports" class="admin-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M2 16l20-5-8-3-3-6-2 1 1 6-5 2-3-2-1 1 2 4z"/>
+                        </svg>
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Airports</h3>
+                        <p>
+                            Manage airport information, locations
+                            and available airport facilities.
+                        </p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Manage airports</span>
+                        <span class="arrow">→</span>
+                    </div>
+                </a>
+
+                <!-- Airways -->
+                <a href="/admin/airways" class="admin-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M3 21h18"/>
+                            <path d="M5 21V7l8-4v18"/>
+                            <path d="M19 21V11l-6-4"/>
+                            <path d="M9 9v.01"/>
+                            <path d="M9 13v.01"/>
+                            <path d="M9 17v.01"/>
+                        </svg>
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Airways</h3>
+                        <p>
+                            Manage airline companies and their
+                            associated information.
+                        </p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Manage airways</span>
+                        <span class="arrow">→</span>
+                    </div>
+                </a>
+
+                <!-- Flights -->
+                <a href="/admin/flights" class="admin-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M22 2L11 13"/>
+                            <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Flights</h3>
+                        <p>
+                            Create, update and manage flight schedules,
+                            routes and availability.
+                        </p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Manage flights</span>
+                        <span class="arrow">→</span>
+                    </div>
+                </a>
+
+            </section>
+
+        </main>
+
+        <footer class="admin-footer">
+            <p>RifAir Administration Panel</p>
+            <span>Restricted access · Authorized administrators only</span>
+            <span>CopyRights Bakr Sabban ©</span>
+        </footer>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,449 @@
+
+/* =========================================
+   RIFAIR — HOMEPAGE STYLES
+   File: static/css/index.css
+   ========================================= */
+
+
+/* ---------- HERO SECTION ---------- */
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(480px, 65vh, 680px);
+    padding: clamp(60px, 9vw, 120px) var(--container-padding);
+    overflow: hidden;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(16, 52, 81, 0.88) 0%,
+            rgba(16, 52, 81, 0.65) 48%,
+            rgba(16, 52, 81, 0.15) 100%
+        ),
+        url("../images/hero.jpg") center / cover no-repeat,
+        var(--primary);
+    color: var(--surface);
+}
+
+.hero-content {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-text {
+    max-width: 700px;
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    margin-bottom: var(--space-md);
+    color: var(--sky-blue);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 700px;
+    margin-bottom: var(--space-lg);
+    color: var(--surface);
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+}
+
+.hero p {
+    max-width: 540px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: var(--text-lg);
+    line-height: 1.7;
+}
+
+
+/* ---------- FLIGHT SEARCH ---------- */
+
+.flight-search-section {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--container-width);
+    margin: -55px auto 0;
+    padding: 0 var(--container-padding);
+}
+
+.flight-search-card {
+    padding: clamp(22px, 4vw, 36px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.flight-search-card h2 {
+    margin-bottom: var(--space-lg);
+    color: var(--primary-dark);
+    font-size: var(--text-xl);
+}
+
+.flight-search-form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: var(--space-md);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group label {
+    color: var(--text);
+    font-size: var(--text-sm);
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    padding: 12px 14px;
+    color: var(--text);
+    font: inherit;
+    background: var(--background);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    background: var(--surface);
+    border-color: var(--sky-dark);
+    box-shadow: 0 0 0 3px rgba(75, 168, 208, 0.15);
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.search-button {
+    min-height: 50px;
+    padding: 12px 24px;
+    color: var(--surface);
+    font: inherit;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition:
+        background var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.search-button:hover {
+    background: var(--primary-dark);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.search-button:focus-visible {
+    outline: 3px solid var(--sky-blue);
+    outline-offset: 3px;
+}
+
+
+/* ---------- DESTINATIONS SECTION ---------- */
+
+.destinations-section {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: clamp(70px, 9vw, 110px) var(--container-padding);
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+}
+
+.section-heading h2 {
+    margin-bottom: var(--space-xs);
+    color: var(--sky-light);
+}
+
+.section-heading p {
+    max-width: 550px;
+    color: var(--sky-light);
+    font-size: var(--text-base);
+    line-height: 1.7;
+}
+
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2.5vw, 28px);
+}
+
+.destination-card {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.destination-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.destination-card img {
+    display: block;
+    width: 100%;
+    height: clamp(190px, 22vw, 270px);
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.destination-card:hover img {
+    transform: scale(1.04);
+}
+
+.destination-card-content {
+    padding: 22px;
+}
+
+.destination-info{
+    padding: 10px 10px;
+}
+
+.destination-card h3 {
+    margin-bottom: 8px;
+    color: var(--primary-dark);
+}
+
+.destination-card p {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+}
+
+
+/* ---------- PROMOTION SECTION ---------- */
+
+.promotion-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xl);
+    width: calc(100% - (2 * var(--container-padding)));
+    max-width: calc(var(--container-width) - (2 * var(--container-padding)));
+    margin: 0 auto clamp(70px, 9vw, 110px);
+    padding: clamp(30px, 5vw, 60px);
+    overflow: hidden;
+    background:
+        linear-gradient(
+            110deg,
+            var(--primary-dark),
+            var(--primary)
+        );
+    border-radius: var(--radius-lg);
+    color: var(--surface);
+}
+
+.promotion-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.promotion-content h2 {
+    margin-bottom: var(--space-md);
+    color: var(--surface)
+}
+
+.promotion-content p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--text-base);
+    line-height: 1.8;
+}
+
+.promotion-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-top: var(--space-lg);
+    padding: 12px 24px;
+    color: var(--primary-dark);
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--sky-blue);
+    border: 1px solid var(--sky-blue);
+    border-radius: var(--radius-sm);
+    transition:
+        background var(--transition),
+        transform var(--transition);
+}
+
+.promotion-button:hover {
+    background: var(--surface);
+    transform: translateY(-2px);
+}
+
+
+/* ---------- RESPONSIVE: TABLETS ---------- */
+
+@media (max-width: 1000px) {
+    .flight-search-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .search-button {
+        width: 100%;
+    }
+
+    .destinations-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .destination-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* ---------- RESPONSIVE: MOBILE ---------- */
+
+@media (max-width: 650px) {
+    .hero {
+        min-height: 460px;
+        padding-top: 65px;
+        padding-bottom: 100px;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.4rem, 10vw, 3.5rem);
+    }
+
+    .flight-search-section {
+        margin-top: -45px;
+    }
+
+    .flight-search-card {
+        padding: 22px 18px;
+    }
+
+    .flight-search-form {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .search-button {
+        min-height: 52px;
+    }
+
+    .destinations-section {
+        padding-top: 65px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .destinations-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .destination-card:last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+
+    .destination-card img {
+        height: 230px;
+    }
+
+    .promotion-section {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+        padding: 30px 24px;
+    }
+}
+
+
+/* ---------- SMALL MOBILE ---------- */
+
+@media (max-width: 380px) {
+    .hero {
+        min-height: 420px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .flight-search-card {
+        padding: 18px 14px;
+    }
+
+    .destination-card-content {
+        padding: 18px;
+    }
+
+    .promotion-section {
+        padding: 24px 18px;
+    }
+}
+
+
+/* ---------- REDUCED MOTION ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .destination-card,
+    .destination-card img,
+    .search-button,
+    .promotion-button {
+        transition: none;
+    }
+
+    .destination-card:hover,
+    .search-button:hover,
+    .promotion-button:hover {
+        transform: none;
+    }
+
+    .destination-card:hover img {
+        transform: none;
+    }
+}

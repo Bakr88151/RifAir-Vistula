@@ -1,0 +1,538 @@
+/* =========================================
+   GENERAL
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f5f8;
+    color: #202b3c;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+.af-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   HEADER - matches the Airway Management page
+========================================= */
+.af-header {
+    background: #142b45;
+    color: white;
+    padding: 32px 7%;
+    border-bottom: 4px solid #2878b8;
+}
+
+.af-header-content {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.af-admin-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #80b9e8;
+    margin-bottom: 12px;
+}
+
+.af-header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.af-header p {
+    color: #c2cfdd;
+    font-size: 14px;
+}
+
+.af-back-link {
+    border: 1px solid #60758b;
+    padding: 11px 17px;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.af-back-link:hover {
+    background: white;
+    color: #142b45;
+}
+
+/* =========================================
+   MAIN AND FLASH MESSAGES
+========================================= */
+.af-main {
+    width: 86%;
+    max-width: 1250px;
+    margin: 38px auto;
+    flex: 1;
+}
+
+.af-flash-container {
+    margin-bottom: 25px;
+}
+
+.af-flash-message {
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.af-flash-message.success {
+    background: #e6f4eb;
+    color: #21683b;
+    border: 1px solid #b9dfc5;
+}
+
+.af-flash-message.error {
+    background: #fbeaea;
+    color: #a52c2c;
+    border: 1px solid #edc1c1;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+.af-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.af-page-heading h2 {
+    color: #192e46;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.af-page-heading p {
+    font-size: 13px;
+    color: #748093;
+}
+
+.af-count {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.af-count span {
+    font-size: 27px;
+    font-weight: 700;
+    color: #24699e;
+}
+
+.af-count small {
+    color: #748093;
+    font-size: 11px;
+}
+
+/* =========================================
+   FILTERS
+========================================= */
+.af-filter-section {
+    background: white;
+    border: 1px solid #e1e6ed;
+    border-radius: 8px;
+    padding: 23px;
+    margin-bottom: 28px;
+}
+
+.af-filter-heading {
+    margin-bottom: 20px;
+}
+
+.af-filter-heading h3 {
+    color: #192e46;
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.af-filter-heading p {
+    color: #748093;
+    font-size: 12px;
+}
+
+.af-filter-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 0.85fr 0.9fr;
+    gap: 15px;
+}
+
+.af-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.af-form-group label {
+    color: #44546a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.af-form-group input,
+.af-form-group select {
+    height: 42px;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #dce2e9;
+    background: white;
+    border-radius: 5px;
+    padding: 0 11px;
+    font-size: 12px;
+    color: #44546a;
+    outline: none;
+}
+
+.af-form-group input:focus,
+.af-form-group select:focus {
+    border-color: #2878b8;
+}
+
+.af-filter-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid #edf0f4;
+}
+
+.af-filter-note {
+    color: #8290a1;
+    font-size: 11px;
+}
+
+.af-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.af-search-button,
+.af-reset-button {
+    height: 39px;
+    padding: 0 15px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.af-search-button {
+    background: #24699e;
+    color: white;
+    border: none;
+}
+
+.af-search-button:hover {
+    background: #19527e;
+}
+
+.af-reset-button {
+    border: 1px solid #dce2e9;
+    color: #59677a;
+    background: white;
+}
+
+.af-reset-button:hover {
+    background: #edf1f5;
+}
+
+/* =========================================
+   FLIGHTS TABLE
+========================================= */
+.af-table-container {
+    background: white;
+    border: 1px solid #e1e6ed;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.af-table-header {
+    padding: 19px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e9edf2;
+}
+
+.af-table-header h3 {
+    font-size: 15px;
+    color: #263c55;
+}
+
+.af-table-header span {
+    font-size: 12px;
+    color: #8290a1;
+}
+
+.af-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.af-table-scroll table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1050px;
+}
+
+.af-table-scroll thead {
+    background: #f7f9fb;
+}
+
+.af-table-scroll th {
+    text-align: left;
+    padding: 15px 16px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #738196;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.af-table-scroll td {
+    padding: 15px 16px;
+    border-top: 1px solid #edf0f4;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.af-table-scroll tbody tr:hover {
+    background: #fafbfd;
+}
+
+.af-db-id {
+    font-weight: 600;
+    color: #60738a;
+    white-space: nowrap;
+}
+
+.af-airway-id {
+    color: #24699e;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+.af-route-cell {
+    min-width: 230px;
+    color: #263c55;
+}
+
+.af-route-cell strong {
+    font-weight: 600;
+}
+
+.af-route-arrow {
+    color: #8290a1;
+    margin: 0 5px;
+}
+
+.af-date-cell {
+    white-space: nowrap;
+    color: #52657b;
+}
+
+.af-seats-cell {
+    white-space: nowrap;
+}
+
+.af-seats-cell strong {
+    color: #24699e;
+    font-size: 14px;
+}
+
+.af-seats-cell span {
+    display: block;
+    color: #8290a1;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.af-empty-state {
+    text-align: center;
+    padding: 45px 20px !important;
+    color: #8491a1;
+}
+
+/* =========================================
+   DELETE ACTION
+========================================= */
+.af-table-scroll form {
+    margin: 0;
+}
+
+.af-delete-button {
+    background: #fff0f0;
+    color: #c33b3b;
+    border: 1px solid #f1cece;
+    border-radius: 5px;
+    padding: 8px 13px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.af-delete-button:hover {
+    background: #c33b3b;
+    color: white;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+.af-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 25px;
+}
+
+.af-pagination a {
+    padding: 9px 13px;
+    background: white;
+    border: 1px solid #dce2e9;
+    border-radius: 5px;
+    font-size: 12px;
+    color: #52657b;
+    transition: 0.2s;
+}
+
+.af-pagination a:hover {
+    border-color: #2878b8;
+    color: #24699e;
+}
+
+.af-pagination a.active {
+    background: #24699e;
+    color: white;
+    border-color: #24699e;
+}
+
+/* =========================================
+   FOOTER - matches the Airway Management page
+========================================= */
+.af-footer {
+    border-top: 1px solid #e0e5eb;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    color: #788496;
+    font-size: 12px;
+}
+
+.af-footer p {
+    font-weight: 600;
+    color: #44546a;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 1050px) {
+    .af-filter-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .af-main {
+        width: 92%;
+    }
+}
+
+@media (max-width: 600px) {
+    .af-header {
+        padding: 25px 6%;
+    }
+
+    .af-header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .af-header h1 {
+        font-size: 25px;
+    }
+
+    .af-main {
+        width: 92%;
+        margin: 28px auto;
+    }
+
+    .af-page-heading {
+        align-items: flex-start;
+    }
+
+    .af-page-heading h2 {
+        font-size: 20px;
+    }
+
+    .af-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .af-filter-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .af-filter-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .af-search-button,
+    .af-reset-button {
+        width: 100%;
+    }
+
+    .af-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 6%;
+    }
+}

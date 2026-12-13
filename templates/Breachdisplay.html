@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Breach: {{ breach_id | default('Lorem Ipsum', true) }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/Breachdisplay.css') }}">
+</head>
+
+<body>
+
+    <main class="breach-container">
+
+        <header class="breach-header">
+
+            <img src="{{ url_for('static', filename='images/vistula_logo.webp') }}"
+                 alt="Vistula University Logo"
+                 class="breach-logo">
+
+            <span class="breach-platform-label">
+                CYBERSECURITY TRAINING PLATFORM
+            </span>
+
+        </header>
+
+        <section class="breach-content">
+
+            <div class="breach-alert">
+                <span class="breach-alert-icon">!</span>
+                SECURITY BREACH DETECTED
+            </div>
+
+            <h1 class="breach-title">
+                {{ breach_name | default('Lorem Ipsum', true) }}
+            </h1>
+
+            <p class="breach-id">
+                Breach ID:
+                <strong>{{ breach_id | default('Lorem Ipsum', true) }}</strong>
+            </p>
+
+            <div class="breach-severity">
+
+                <span class="severity-label">SEVERITY</span>
+
+                <span class="severity-value">
+                    {{ severity | default('Lorem Ipsum', true) }}
+                </span>
+
+            </div>
+
+            <section class="breach-section">
+
+                <h2>Category</h2>
+
+                <p>
+                    {{ category | default('Lorem ipsum dolor sit amet, consectetur adipiscing elit.', true) }}
+                </p>
+
+            </section>
+
+            <section class="breach-section">
+
+                <h2>Description</h2>
+
+                <p>
+                    {{ description | default('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', true) }}
+                </p>
+
+            </section>
+
+            <section class="breach-section prevention-section">
+
+                <h2>How to Prevent This Vulnerability</h2>
+
+                <p>
+                    {{ prevention | default('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation.', true) }}
+                </p>
+
+            </section>
+
+            <div class="breach-footer">
+
+                <p>
+                    This page is part of the cybersecurity awareness
+                    and ethical hacking training platform developed
+                    as a thesis project for Vistula University.
+                </p>
+
+                <a href="{{ url_for('index') }}" class="breach-home-button">
+                    Return to Homepage
+                </a>
+
+                <div class="breach-copyright">
+                    &copy; {{ copyright_year | default(2026, true) }}
+                    Bakr Sabban. All rights reserved.
+                    <br>
+                    Thesis Project – Vistula University.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

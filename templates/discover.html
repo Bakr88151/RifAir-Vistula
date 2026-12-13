@@ -1,0 +1,172 @@
+
+{% extends "base.html" %}
+
+{% block title %}Discover Destinations{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/discover.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="discover-page">
+
+    <section class="discover-hero">
+        <div class="discover-heading">
+            <span class="discover-eyebrow">EXPLORE THE NETWORK</span>
+            <h1>Discover new destinations</h1>
+            <p>
+                Explore available airways by choosing an origin,
+                a destination, or both.
+            </p>
+        </div>
+
+        <div class="discover-search">
+
+            <form method="POST" action="{{ url_for('discover') }}">
+                
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                <div class="discover-fields">
+
+                    <div class="discover-field">
+                        <label for="origin">Origin</label>
+
+                        <select name="origin" id="origin">
+                            <option value="">Any origin</option>
+
+                            {% for airport in airports_list %}
+                                <option
+                                    value="{{ airport }}"
+                                    {% if selected_origin == airport %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ airport }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="discover-field">
+                        <label for="destination">Destination</label>
+
+                        <select name="destination" id="destination">
+                            <option value="">Any destination</option>
+
+                            {% for airport in airports_list %}
+                                <option
+                                    value="{{ airport }}"
+                                    {% if selected_destination == airport %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ airport }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="discover-submit">
+                    Discover routes
+                </button>
+
+            </form>
+
+        </div>
+    </section>
+
+    {% if error %}
+
+        <div class="discover-message error">
+            {{ error }}
+        </div>
+
+    {% elif request.method == 'POST' %}
+
+        <section class="discover-results">
+
+            <div class="discover-results-heading">
+                <h2>Search results</h2>
+
+                <span>
+                    {{ results|length }}
+                    route{% if results|length != 1 %}s{% endif %} found
+                </span>
+            </div>
+
+            {% if results %}
+
+                <div class="discover-results-grid">
+
+                    {% for airway in results %}
+
+                        <article class="airway-card">
+
+                            <div class="airway-card-header">
+                                <span class="airway-label">
+                                    AVAILABLE AIRWAY
+                                </span>
+
+                                <span class="airway-id">
+                                    #{{ airway.airway_id }}
+                                </span>
+                            </div>
+
+                            <div class="airway-route">
+
+                                <div class="airway-location">
+                                    <span class="airport-code">
+                                        {{ airway.origin_code }}
+                                    </span>
+
+                                    <span class="airport-city">
+                                        {{ airway.origin_city }}
+                                    </span>
+                                </div>
+
+                                <div class="airway-connector">
+                                    <span></span>
+                                    <span class="airway-arrow">→</span>
+                                    <span></span>
+                                </div>
+
+                                <div class="airway-location destination">
+                                    <span class="airport-code">
+                                        {{ airway.destination_code }}
+                                    </span>
+
+                                    <span class="airport-city">
+                                        {{ airway.destination_city }}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="discover-message empty">
+                    <h3>No available airways found</h3>
+                    <p>
+                        There are currently no available routes
+                        matching your search.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

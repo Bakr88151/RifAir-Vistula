@@ -1,0 +1,188 @@
+
+{% extends "Base.html" %}
+
+{% block title %}Available Flights{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/flights.css') }}">
+
+<div class="flights-page">
+
+    <!-- Search summary -->
+    <section class="flights-header">
+        <div class="flights-header-content">
+            <span class="section-eyebrow">YOUR JOURNEY STARTS HERE</span>
+            <h1>Available Flights</h1>
+            <p>Find the perfect flight for your next destination.</p>
+        </div>
+
+        {% if searched %}
+        <div class="search-summary">
+            <div class="summary-location">
+                <span>FROM</span>
+                <strong>{{ origin }}</strong>
+            </div>
+
+            <div class="summary-arrow">→</div>
+
+            <div class="summary-location">
+                <span>TO</span>
+                <strong>{{ destination }}</strong>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-date">
+                <span>DEPARTURE</span>
+                <strong>{{ departure }}</strong>
+            </div>
+        </div>
+        {% endif %}
+    </section>
+
+    {% if error %}
+
+        <div class="flights-message error-message">
+            {{ error }}
+        </div>
+
+    {% elif not searched %}
+
+        <div class="flights-empty">
+            <div class="empty-icon">✈</div>
+            <h2>Start your flight search</h2>
+            <p>Choose your origin, destination and departure date to discover available flights.</p>
+            <a href="{{ url_for('discover') }}" class="back-button">
+                Explore destinations
+            </a>
+        </div>
+
+    {% elif flights %}
+
+        <div class="results-heading">
+            <div>
+                <h2>Choose your flight</h2>
+                <p>{{ flights|length }} available flight(s) found</p>
+            </div>
+
+            <span class="results-date">{{ departure }}</span>
+        </div>
+
+        <div class="flight-list">
+
+            {% for flight in flights %}
+
+            <article class="flight-card">
+
+                <div class="flight-main">
+
+                    <div class="flight-airline">
+                        <div class="airline-icon">✈</div>
+                        <div>
+                            <strong>{{ flight.airway_code }}</strong>
+                            <span>Flight #{{ flight.id }}</span>
+                        </div>
+                    </div>
+
+                    <div class="flight-route">
+
+                        <div class="flight-time">
+                            <strong>
+                                {{ flight.departure_time[11:16] }}
+                            </strong>
+                            <span>{{ origin }}</span>
+                        </div>
+
+                        <div class="route-middle">
+                            <span class="route-duration">FLIGHT</span>
+                            <div class="route-line">
+                                <span></span>
+                            </div>
+                            <span class="route-label">Direct flight</span>
+                        </div>
+
+                        <div class="flight-time arrival">
+                            <strong>
+                                {{ flight.arrival_time[11:16] }}
+                            </strong>
+                            <span>{{ destination }}</span>
+                        </div>
+
+                    </div>
+
+                    <div class="flight-seats">
+                        <span class="seats-icon">♧</span>
+                        <div>
+                            <strong>{{ flight.available_seats }}</strong>
+                            <span>Seats available</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="flight-booking">
+
+                    <form method="POST" action="{{ url_for('book') }}" class="booking-form">
+                        <input type="hidden" name="csrf_token"value="{{ csrf_token() }}">
+                        <input type="hidden" name="flight_id" value="{{ flight.id }}">
+
+                        <!-- Preserve the search criteria when returning -->
+                        <input type="hidden" name="origin" value="{{ origin }}">
+                        <input type="hidden" name="destination" value="{{ destination }}">
+                        <input type="hidden" name="departure" value="{{ departure }}">
+
+                        <div class="passenger-select">
+                            <label for="passengers-{{ flight.id }}">
+                                Passengers
+                            </label>
+
+                            <select
+                                id="passengers-{{ flight.id }}"
+                                name="passengers"
+                                class="flight-passengers"
+                                required
+                            >
+                                {% for count in range(1, [flight.available_seats, 9]|min + 1) %}
+                                    <option
+                                        value="{{ count }}"
+                                        {% if count == passengers %}selected{% endif %}
+                                    >
+                                        {{ count }} {{ 'Passenger' if count == 1 else 'Passengers' }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <button type="submit" class="book-button">
+                            Book flight <span>→</span>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="flights-empty">
+            <div class="empty-icon">✈</div>
+            <h2>No flights found</h2>
+            <p>Unfortunately, there are no available flights for this route and date.</p>
+            <a href="{{ url_for('discover') }}" class="back-button">
+                Explore other destinations
+            </a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='js/flights.js') }}"></script>
+
+{% endblock %}

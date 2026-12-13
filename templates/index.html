@@ -1,0 +1,272 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+RifAir — Discover the North
+{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block content %}
+
+{% set available_cities = available_cities|default(['Warsaw', 'Nador', 'Tetouan'], true) %}
+
+
+<!-- =====================================
+     HERO SECTION
+===================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-eyebrow">
+            DISCOVER THE BEAUTY OF NORTHERN MOROCCO
+        </span>
+
+        <h1>
+            The North is closer
+            <span>than you think.</span>
+        </h1>
+
+        <p>
+            From the Mediterranean coastline to the Rif Mountains,
+            discover new destinations and unforgettable journeys
+            with RifAir.
+        </p>
+
+        <a href="/flights" class="hero-cta">
+            Explore flights
+            <span>→</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FLIGHT SEARCH
+===================================== -->
+
+<section class="flight-search-section">
+
+    <div class="flight-search-container">
+
+        <div class="section-heading">
+
+            <span class="section-eyebrow">YOUR NEXT JOURNEY</span>
+
+            <h2>Where would you like to go?</h2>
+
+            <p>Find your next flight with RifAir.</p>
+
+        </div>
+
+
+        <form action="/flights" method="GET" class="flight-search-form">
+            <!-- Departure city -->
+            <div class="form-group">
+                <label for="origin">From</label>
+                <input type="text" id="origin" name="origin" list="available-cities"
+                    placeholder="Search departure city"
+                    autocomplete="off"
+                    required
+                >
+            </div>
+
+
+            <!-- Destination city -->
+            <div class="form-group">
+                <label for="destination">To</label>
+                <input type="text" id="destination" name="destination" list="available-cities"
+                    placeholder="Search destination city"
+                    autocomplete="off"
+                    required
+                >
+            </div>
+
+
+            <!-- Available cities -->
+            <datalist id="available-cities">
+                {% for city in available_cities %}
+                    <option value="{{ city }}">
+                {% endfor %}
+            </datalist>
+
+
+            <!-- Departure date -->
+            <div class="form-group">
+
+                <label for="departure">Departure</label>
+
+                <input
+                    type="date"
+                    id="departure"
+                    name="departure"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Passengers -->
+            <div class="form-group">
+
+                <label for="passengers">Passengers</label>
+
+                <select id="passengers" name="passengers">
+
+                    {% for number in range(1, 10) %}
+
+                        <option value="{{ number }}">
+                            {{ number }} Passenger{% if number > 1 %}s{% endif %}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- Search button -->
+            <button type="submit" class="search-button">
+                Search flights →
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     DESTINATIONS
+===================================== -->
+
+<section class="destinations-section" id="destinations">
+
+    <div class="section-heading">
+
+        <span class="section-eyebrow">EXPLORE WITH RIFAIR</span>
+
+        <h2>Discover the North</h2>
+
+        <p>
+            From beautiful coastal cities to the heart of the Rif Mountains.
+        </p>
+
+    </div>
+
+
+    <div class="destinations-grid">
+
+        <!-- Tangier -->
+        <article class="destination-card">
+
+            <div class="destination-image">
+                <img
+                    src="{{ url_for('static', filename='images/tangier.jpg') }}"
+                    alt="Tangier coastline"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="destination-info">
+
+                <span>THE GATEWAY TO AFRICA</span>
+
+                <h3>Tangier</h3>
+
+                <p>Where the Mediterranean meets the Atlantic.</p>
+
+            </div>
+
+        </article>
+
+
+        <!-- Chefchaouen -->
+        <article class="destination-card">
+
+            <div class="destination-image">
+                <img
+                    src="{{ url_for('static', filename='images/chefchaouen.jpg') }}"
+                    alt="Chefchaouen blue streets"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="destination-info">
+
+                <span>THE BLUE PEARL</span>
+
+                <h3>Chefchaouen</h3>
+
+                <p>Discover the magic of the Rif Mountains.</p>
+
+            </div>
+
+        </article>
+
+
+        <!-- Al Hoceima -->
+        <article class="destination-card">
+
+            <div class="destination-image">
+                <img
+                    src="{{ url_for('static', filename='images/al-hoceima.jpg') }}"
+                    alt="Al Hoceima Mediterranean coast"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="destination-info">
+
+                <span>THE MEDITERRANEAN GEM</span>
+
+                <h3>Al Hoceima</h3>
+
+                <p>Experience spectacular beaches and clear waters.</p>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     BRAND PROMOTION
+===================================== -->
+
+<section class="promotion-section">
+
+    <div class="promotion-content">
+
+        <span class="section-eyebrow">OUR HOME. YOUR HORIZON.</span>
+
+        <h2>
+            Rooted in the North.
+            <span>Ready for the world.</span>
+        </h2>
+
+        <p>
+            RifAir brings the spirit of northern Morocco
+            to every journey. Discover a new way to fly.
+        </p>
+
+        <a href="/flights" class="promotion-cta">
+            Start your journey →
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

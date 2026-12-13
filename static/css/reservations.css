@@ -1,0 +1,354 @@
+
+.reservations-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 45px 24px 70px;
+    box-sizing: border-box;
+    color: var(--text-color, #202938);
+}
+
+/* Header */
+
+.reservations-header {
+    margin-bottom: 38px;
+}
+
+.section-eyebrow {
+    color: var(--primary-color, #356ae6);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.reservations-header h1 {
+    font-size: clamp(30px, 5vw, 42px);
+    font-weight: 750;
+    margin: 10px 0;
+    letter-spacing: -1.5px;
+}
+
+.reservations-header p {
+    color: var(--secondary-text, #788397);
+    font-size: 15px;
+}
+
+/* Reservations heading */
+
+.reservations-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.reservations-heading h2 {
+    font-size: 21px;
+    margin: 0;
+}
+
+.reservation-count {
+    padding: 7px 12px;
+    background: var(--surface-color, #f3f5f9);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--secondary-text, #788397);
+}
+
+/* Reservation cards */
+
+.reservations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.reservation-card {
+    background: var(--card-background, #fff);
+    border: 1px solid var(--border-color, #e8ebf0);
+    border-radius: 14px;
+    padding: 25px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.reservation-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+/* Top section */
+
+.reservation-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color, #e8ebf0);
+}
+
+.reservation-airline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.airline-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--primary-light, #edf2ff);
+    color: var(--primary-color, #356ae6);
+    font-size: 20px;
+}
+
+.reservation-airline div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.reservation-airline strong {
+    font-size: 14px;
+}
+
+.reservation-airline span {
+    font-size: 11px;
+    color: var(--secondary-text, #8993a4);
+}
+
+/* Status */
+
+.reservation-status {
+    display: flex;
+    align-items: center;
+}
+
+.status-checked,
+.status-pending {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.status-checked {
+    color: #16834a;
+}
+
+.status-tick {
+    width: 21px;
+    height: 21px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e5f6ec;
+    font-size: 12px;
+}
+
+.status-pending {
+    color: #a56b13;
+    background: #fff6e5;
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+/* Flight route */
+
+.reservation-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px 5px;
+}
+
+.route-location {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.route-time {
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.route-location strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.route-date {
+    font-size: 11px;
+    color: var(--secondary-text, #8993a4);
+}
+
+.route-connector {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-color, #356ae6);
+}
+
+.route-connector span {
+    font-size: 17px;
+}
+
+.route-connector div {
+    width: 100%;
+    height: 1px;
+    background: var(--border-color, #dce1e9);
+}
+
+/* Bottom section */
+
+.reservation-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color, #e8ebf0);
+}
+
+.reservation-code {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.reservation-code span {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--secondary-text, #8993a4);
+}
+
+.reservation-code strong {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.checkin-button,
+.explore-button {
+    display: inline-block;
+    padding: 11px 18px;
+    background: var(--primary-color, #356ae6);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 650;
+    transition: opacity 0.2s ease;
+}
+
+.checkin-button:hover,
+.explore-button:hover {
+    opacity: 0.85;
+}
+
+.checkin-button span {
+    margin-left: 8px;
+}
+
+.checked-message {
+    color: #16834a;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+/* Empty state */
+
+.reservations-empty {
+    padding: 70px 20px;
+    text-align: center;
+    background: var(--card-background, #fff);
+    border: 1px solid var(--border-color, #e8ebf0);
+    border-radius: 14px;
+}
+
+.empty-icon {
+    font-size: 45px;
+    color: var(--primary-color, #356ae6);
+    margin-bottom: 15px;
+}
+
+.reservations-empty h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.reservations-empty p {
+    max-width: 400px;
+    margin: 0 auto 24px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--secondary-text, #8993a4);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .reservations-page {
+        padding: 30px 15px 50px;
+    }
+
+    .reservation-card {
+        padding: 18px;
+    }
+
+    .reservation-route {
+        gap: 12px;
+        padding: 24px 0;
+    }
+
+    .route-time {
+        font-size: 21px;
+    }
+
+    .route-location strong {
+        font-size: 12px;
+    }
+
+    .reservation-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .reservation-action {
+        width: 100%;
+    }
+
+    .checkin-button {
+        display: block;
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .reservation-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .reservation-route {
+        gap: 8px;
+    }
+
+    .route-time {
+        font-size: 18px;
+    }
+
+    .route-location strong {
+        font-size: 11px;
+    }
+}

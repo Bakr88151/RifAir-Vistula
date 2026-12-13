@@ -1,0 +1,6 @@
+Basic demo account:
+                    Email:    demo@rifair.com
+                    Password: Demo123#
+Admin demo account:
+                    Email:    admin@rifair.com
+                    Password: RzE&Z&w78sj3

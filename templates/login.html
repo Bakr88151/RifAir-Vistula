@@ -1,0 +1,232 @@
+
+{% extends "base.html" %}
+
+{% block title %}Sign in or Create Account — RifAir{% endblock %}
+
+{% block head %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/login.css') }}"
+>
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+    <div class="auth-container">
+
+        <!-- Brand introduction -->
+        <div class="auth-intro">
+            <span class="auth-eyebrow">FLY THE NORTH</span>
+
+            <h1>Welcome to a world beyond.</h1>
+
+            <p>
+                Sign in to manage your journeys, or create an account
+                and discover the North with RifAir.
+            </p>
+
+            <div class="auth-decoration">
+                <span class="decoration-circle circle-one"></span>
+                <span class="decoration-circle circle-two"></span>
+                <span class="decoration-circle circle-three"></span>
+            </div>
+
+            <div class="auth-tagline">
+                <span>RifAir Airways</span>
+                <span>Discover the North. Fly Beyond.</span>
+            </div>
+        </div>
+
+        <!-- Authentication card -->
+        <div class="auth-card">
+
+            <div class="auth-heading">
+                <span class="auth-small-label">YOUR RIFAIR ACCOUNT</span>
+                <h2 id="auth-title">
+                    {% if auth_mode == "register" %}
+                        Create account
+                    {% else %}
+                        Welcome back
+                    {% endif %}
+                </h2>
+                <p id="auth-description">
+                    {% if auth_mode == "register" %}
+                        Join RifAir and start planning your journeys.
+                    {% else %}
+                        Enter your details to access your account.
+                    {% endif %}
+                </p>
+            </div>
+
+            <!-- Form switcher -->
+            <div class="auth-tabs" role="tablist" aria-label="Account options">
+
+                <button
+                    type="button"
+                    class="auth-tab {% if auth_mode != 'register' %}active{% endif %}"
+                    id="login-tab"
+                    role="tab"
+                    aria-selected="{{ 'true' if auth_mode != 'register' else 'false' }}"
+                    aria-controls="login-panel"
+                >
+                    Sign in
+                </button>
+
+                <button
+                    type="button"
+                    class="auth-tab {% if auth_mode == 'register' %}active{% endif %}"
+                    id="register-tab"
+                    role="tab"
+                    aria-selected="{{ 'true' if auth_mode == 'register' else 'false' }}"
+                    aria-controls="register-panel"
+                >
+                    Create account
+                </button>
+
+            </div>
+
+            <!-- Backend status message -->
+            {% if auth_message %}
+                <div class="auth-message" role="status">
+                    {{ auth_message }}
+                </div>
+            {% endif %}
+
+            <!-- Login form -->
+            <form
+                id="login-panel"
+                class="auth-form {% if auth_mode != 'login' %}hidden{% endif %}"
+                action="{{ url_for('login') }}"
+                method="POST"
+                role="tabpanel"
+                aria-labelledby="login-tab"
+                {% if auth_mode != 'login' %}hidden{% endif %}
+            >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="form_type" value="login">
+
+                <div class="auth-field">
+                    <label for="login-email">Email address</label>
+                    <input
+                        type="email"
+                        id="login-email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        maxlength="254"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="login-password">Password</label>
+                    <input
+                        type="password"
+                        id="login-password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Sign in
+                    <span aria-hidden="true">→</span>
+                </button>
+
+                <p class="auth-switch-text">
+                    Don't have an account?
+                    <button type="button" class="text-switch" data-switch="register">
+                        Create one
+                    </button>
+                </p>
+
+            </form>
+
+            <!-- Registration form -->
+            <form
+                id="register-panel"
+                class="auth-form {% if auth_mode != 'register' %}hidden{% endif %}"
+                action="{{ url_for('createaccount') }}"
+                method="POST"
+                role="tabpanel"
+                aria-labelledby="register-tab"
+                {% if auth_mode != 'register' %}hidden{% endif %}
+            >
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="form_type" value="register">
+
+                <div class="auth-field">
+                    <label for="register-email">Email address</label>
+                    <input
+                        type="email"
+                        id="register-email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        maxlength="254"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="register-password">Password</label>
+                    <input
+                        type="password"
+                        id="register-password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+                    <small>Use at least 8 characters.</small>
+                </div>
+
+                <div class="auth-field">
+                    <label for="confirm-password">Confirm password</label>
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm_password"
+                        placeholder="Enter your password again"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Create account
+                    <span aria-hidden="true">→</span>
+                </button>
+
+                <p class="auth-switch-text">
+                    Already have an account?
+                    <button type="button" class="text-switch" data-switch="login">
+                        Sign in
+                    </button>
+                </p>
+
+            </form>
+
+            <div class="auth-card-footer">
+                <span>© 2026 Bakr Sabban</span>
+                <span>RifAir Airways</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script
+    src="{{ url_for('static', filename='js/login.js') }}"
+    defer
+></script>
+{% endblock %}

@@ -1,0 +1,167 @@
+
+{% extends "base.html" %}
+
+{% block title %}Flight Check-in{% endblock %}
+
+{% block head %} <link rel="stylesheet" href="{{ url_for('static', filename='css/check_in.css') }}"> {% endblock %}
+
+{% block content %}
+<div class="checkin-page">
+
+    <div class="checkin-container">
+
+        <div class="checkin-header">
+            <span class="checkin-label">ONLINE CHECK-IN</span>
+            <h1>Complete your check-in</h1>
+            <p>Confirm your passenger details and upload your passport to complete your check-in.</p>
+        </div>
+
+        <!-- Flight details -->
+        <section class="flight-details">
+
+            <div class="section-heading">
+                <h2>Flight details</h2>
+                <span class="flight-code">{{ reservation.airway_code }}</span>
+            </div>
+
+            <div class="flight-route">
+
+                <div class="route-point">
+                    <span class="route-label">FROM</span>
+                    <h3>{{ reservation.origin }}</h3>
+                    <p>{{ reservation.departure_time }}</p>
+                </div>
+
+                <div class="route-connector">
+                    <span></span>
+                    <div class="route-line"></div>
+                    <span></span>
+                </div>
+
+                <div class="route-point destination">
+                    <span class="route-label">TO</span>
+                    <h3>{{ reservation.destination }}</h3>
+                    <p>{{ reservation.arrival_time }}</p>
+                </div>
+
+            </div>
+
+            <div class="reservation-info">
+                <div>
+                    <span>Reservation code</span>
+                    <strong>{{ reservation.reservation_code }}</strong>
+                </div>
+
+                <div>
+                    <span>Flight ID</span>
+                    <strong>#{{ reservation.flight_id }}</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Check-in form -->
+        <section class="checkin-form-section">
+
+            <div class="form-heading">
+                <h2>Passenger information</h2>
+                <p>Enter your name as it appears on your passport.</p>
+            </div>
+
+            <form
+                action="{{ url_for('check_in', reservation_code=reservation.reservation_code) }}"
+                method="POST"
+                enctype="multipart/form-data"
+                class="checkin-form"
+            >
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="name-fields">
+
+                    <div class="form-group">
+                        <label for="first_name">First name</label>
+                        <input
+                            type="text"
+                            id="first_name"
+                            name="first_name"
+                            placeholder="Enter your first name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="last_name">Last name</label>
+                        <input
+                            type="text"
+                            id="last_name"
+                            name="last_name"
+                            placeholder="Enter your last name"
+                            autocomplete="family-name"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="passport">Passport document</label>
+
+                    <label for="passport" class="upload-area">
+                        <span class="upload-icon">↑</span>
+                        <strong id="upload-title">Upload your passport</strong>
+                        <span id="upload-description">
+                            Click to select a file or drag it here
+                        </span>
+                        <small>PDF, JPG, JPEG, PNG, GIF, WEBP, BMP, TIFF</small>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="passport"
+                        name="passport"
+                        accept=".pdf,.jpg,.jpeg,.png,.gif,.webp,.bmp,.tif,.tiff,application/pdf,image/*"
+                        required
+                    >
+                </div>
+
+                <div class="checkin-notice">
+                    <span>ⓘ</span>
+                    <p>
+                        Your passport is used only for this demo check-in process.
+                        The uploaded file will not be stored.
+                    </p>
+                </div>
+
+                <button type="submit" class="checkin-submit">
+                    Complete check-in
+                    <span>→</span>
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</div>
+
+<script>
+    const passportInput = document.getElementById("passport");
+    const uploadTitle = document.getElementById("upload-title");
+    const uploadDescription = document.getElementById("upload-description");
+    const uploadArea = document.querySelector(".upload-area");
+
+    passportInput.addEventListener("change", function () {
+        if (this.files.length > 0) {
+            uploadTitle.textContent = this.files[0].name;
+            uploadDescription.textContent = "File selected successfully";
+            uploadArea.classList.add("file-selected");
+        } else {
+            uploadTitle.textContent = "Upload your passport";
+            uploadDescription.textContent = "Click to select a file or drag it here";
+            uploadArea.classList.remove("file-selected");
+        }
+    });
+</script>
+{% endblock %}

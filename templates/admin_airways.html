@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Airway Management | RifAir Admin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin_airways.css') }}">
+</head>
+
+<body>
+
+<div class="aw-container">
+
+    <!-- HEADER -->
+    <header class="aw-header">
+
+        <div class="aw-header-content">
+
+            <div>
+                <span class="aw-admin-label">ADMINISTRATION</span>
+
+                <h1>Airway Management</h1>
+
+                <p>Create, search and manage available airways.</p>
+            </div>
+
+            <a href="{{ url_for('admin') }}" class="aw-back-link">
+                ← Dashboard
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="aw-main">
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+
+                <div class="aw-flash-container">
+
+                    {% for category, message in messages %}
+
+                        <div class="aw-flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- CREATE AIRWAY -->
+        <section class="aw-create-section">
+
+            <div class="aw-create-heading">
+
+                <h2>Create New Airway</h2>
+
+                <p>
+                    Select the origin and destination airports
+                    to generate a new airway.
+                </p>
+
+            </div>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('admin_create_airway') }}"
+                class="aw-create-form"
+                id="createAirwayForm"
+            >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+
+                <div class="aw-form-fields">
+
+                    <!-- ORIGIN -->
+                    <div class="aw-form-group">
+
+                        <label for="origin">
+                            Origin Airport
+                        </label>
+
+                        <select
+                            name="origin"
+                            id="origin"
+                            required
+                        >
+
+                            <option value="" disabled selected>
+                                Select origin airport
+                            </option>
+
+                            {% for airport in airports %}
+
+                                <option value="{{ airport['id'] }}">
+
+                                    {{ airport['city_name'] }}
+                                    ({{ airport['airport_code'] }})
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- DESTINATION -->
+                    <div class="aw-form-group">
+
+                        <label for="destination">
+                            Destination Airport
+                        </label>
+
+                        <select
+                            name="destination"
+                            id="destination"
+                            required
+                        >
+
+                            <option value="" disabled selected>
+                                Select destination airport
+                            </option>
+
+                            {% for airport in airports %}
+
+                                <option value="{{ airport['id'] }}">
+
+                                    {{ airport['city_name'] }}
+                                    ({{ airport['airport_code'] }})
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <small
+                            id="awAirportError"
+                            class="aw-field-error"
+                        ></small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="aw-create-footer">
+
+                    <p class="aw-form-note">
+                        The airway ID will be generated automatically.
+                    </p>
+
+                    <button
+                        type="submit"
+                        class="aw-create-button"
+                    >
+                        + Create Airway
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- PAGE HEADING -->
+        <section class="aw-page-heading">
+
+            <div>
+
+                <h2>Available Airways</h2>
+
+                <p>
+                    View and manage registered airways.
+                </p>
+
+            </div>
+
+            <div class="aw-count">
+
+                <span>{{ total_airways }}</span>
+
+                <small>Matching airways</small>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+        <section class="aw-toolbar">
+
+            <form
+                method="GET"
+                action="{{ url_for('admin_airways') }}"
+                class="aw-search-form"
+            >
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search by city, airport code or airway ID..."
+                    value="{{ search }}"
+                >
+
+                <button
+                    type="submit"
+                    class="aw-search-button"
+                >
+                    Search
+                </button>
+
+                <a
+                    href="{{ url_for('admin_airways') }}"
+                    class="aw-reset-button"
+                >
+                    Reset
+                </a>
+
+            </form>
+
+        </section>
+
+
+        <!-- AIRWAYS TABLE -->
+        <section class="aw-table-container">
+
+            <div class="aw-table-header">
+
+                <h3>Airway Records</h3>
+
+                <span>
+                    Page {{ current_page }} of {{ total_pages }}
+                </span>
+
+            </div>
+
+
+            <div class="aw-table-scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Database ID</th>
+                            <th>Airway ID</th>
+                            <th>Origin</th>
+                            <th>Destination</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for airway in airways %}
+
+                            <tr>
+
+                                <td class="aw-db-id">
+                                    #{{ airway["id"] }}
+                                </td>
+
+
+                                <td class="aw-airway-id">
+                                    <a href="/admin/flights?airway_code={{ airway["airway_id"] }}" target="_blank">
+                                        {{ airway["airway_id"] }}
+                                    </a>
+                                </td>
+
+
+                                <td class="aw-airport-cell">
+
+                                    <strong>
+                                        {{ airway["origin_name"] }}
+                                    </strong>
+
+                                    <span>
+                                        {{ airway["origin_code"] }}
+                                    </span>
+
+                                </td>
+
+
+                                <td class="aw-airport-cell">
+
+                                    <strong>
+                                        {{ airway["destination_name"] }}
+                                    </strong>
+
+                                    <span>
+                                        {{ airway["destination_code"] }}
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <div class="aw-actions">
+
+                                        <a
+                                            href="/admin/flights/schedule/{{ airway['airway_id'] }}"
+                                            class="aw-schedule-button"
+                                        >
+                                            Schedule
+                                        </a>
+
+                                        <form
+                                            method="POST"
+                                            action="{{ url_for(
+                                                'admin_delete_airway',
+                                                airway_db_id=airway['id']
+                                            ) }}"
+                                            onsubmit="return confirm(
+                                                'Are you sure you want to delete airway {{ airway['airway_id'] }}? This action cannot be undone.'
+                                            );"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="csrf_token"
+                                            value="{{ csrf_token() }}"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="search"
+                                            value="{{ search }}"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="page"
+                                            value="{{ current_page }}"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="aw-delete-button"
+                                        >
+                                            Delete
+                                        </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+
+                                <td colspan="5" class="aw-empty-state">
+
+                                    No airways found.
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGINATION -->
+        {% if total_pages > 1 %}
+
+            <nav class="aw-pagination">
+
+                {% if current_page > 1 %}
+
+                    <a href="{{ url_for(
+                        'admin_airways',
+                        page=current_page - 1,
+                        search=search
+                    ) }}">
+                        ← Previous
+                    </a>
+
+                {% endif %}
+
+
+                {% for page_num in range(
+                    [1, current_page - 2]|max,
+                    [total_pages + 1, current_page + 3]|min
+                ) %}
+
+                    <a
+                        href="{{ url_for(
+                            'admin_airways',
+                            page=page_num,
+                            search=search
+                        ) }}"
+                        class="{% if page_num == current_page %}active{% endif %}"
+                    >
+                        {{ page_num }}
+                    </a>
+
+                {% endfor %}
+
+
+                {% if current_page < total_pages %}
+
+                    <a href="{{ url_for(
+                        'admin_airways',
+                        page=current_page + 1,
+                        search=search
+                    ) }}">
+                        Next →
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        {% endif %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="aw-footer">
+
+        <p>RifAir Administration Panel</p>
+
+        <span>
+            Restricted access · Authorized administrators only
+        </span>
+
+        <span>
+            CopyRights Bakr Sabban ©
+        </span>
+
+    </footer>
+
+</div>
+
+
+<!-- FRONTEND VALIDATION -->
+<script>
+
+const airwayForm = document.getElementById("createAirwayForm");
+
+const originSelect = document.getElementById("origin");
+
+const destinationSelect = document.getElementById("destination");
+
+const airportError = document.getElementById("awAirportError");
+
+
+function validateAirports() {
+
+    originSelect.setCustomValidity("");
+    destinationSelect.setCustomValidity("");
+
+    airportError.textContent = "";
+
+    const origin = originSelect.value;
+    const destination = destinationSelect.value;
+
+    if (!origin || !destination) {
+        return true;
+    }
+
+    if (origin === destination) {
+
+        destinationSelect.setCustomValidity(
+            "Origin and destination must be different."
+        );
+
+        airportError.textContent =
+            "Origin and destination cannot be the same airport.";
+
+        return false;
+    }
+
+    return true;
+}
+
+
+originSelect.addEventListener("change", validateAirports);
+
+destinationSelect.addEventListener("change", validateAirports);
+
+
+airwayForm.addEventListener("submit", function(event) {
+
+    if (!validateAirports()) {
+
+        event.preventDefault();
+
+        destinationSelect.reportValidity();
+
+    }
+
+});
+
+</script>
+
+
+</body>
+</html>

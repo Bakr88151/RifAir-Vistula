@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Flight</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin_schedule_flight.css') }}">
+</head>
+
+<body>
+    <main class="schedule-container">
+
+        <header class="schedule-header">
+            <div>
+                <h1>Schedule New Flight</h1>
+                <p>Create a new flight for the selected airway.</p>
+            </div>
+
+            <a href="{{ url_for('admin_airways') }}"
+               class="schedule-back-button">
+                Back to Airways
+            </a>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="schedule-messages">
+                    {% for category, message in messages %}
+                        <div class="schedule-message schedule-message-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Airway information -->
+        <section class="schedule-panel">
+            <h2>Airway Information</h2>
+
+            <div class="schedule-details-grid">
+
+                <div class="schedule-detail">
+                    <span class="schedule-detail-label">Airway ID</span>
+                    <strong>{{ airway.id }}</strong>
+                </div>
+
+                <div class="schedule-detail">
+                    <span class="schedule-detail-label">Airway Code</span>
+                    <strong>{{ airway.airway_id }}</strong>
+                </div>
+
+                <div class="schedule-detail">
+                    <span class="schedule-detail-label">Origin Airport</span>
+                    <strong>
+                        {{ airway.origin_city }} ({{ airway.origin_code }})
+                    </strong>
+                </div>
+
+                <div class="schedule-detail">
+                    <span class="schedule-detail-label">Destination Airport</span>
+                    <strong>
+                        {{ airway.destination_city }}
+                        ({{ airway.destination_code }})
+                    </strong>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Flight form -->
+        <section class="schedule-panel">
+            <h2>Flight Details</h2>
+
+            <form method="POST"
+                  id="scheduleFlightForm"
+                  class="schedule-form">
+
+                <!-- Include this if your application uses Flask-WTF CSRF protection -->
+                {% if csrf_token is defined %}
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                {% endif %}
+
+                <div class="schedule-form-grid">
+
+                    <div class="schedule-field">
+                        <label for="departure_time">Departure Date and Time</label>
+                        <input
+                            type="datetime-local"
+                            id="departure_time"
+                            name="departure_time"
+                            required
+                            value="{{ request.form.get('departure_time', '') }}"
+                        >
+                    </div>
+
+                    <div class="schedule-field">
+                        <label for="arrival_time">Arrival Date and Time</label>
+                        <input
+                            type="datetime-local"
+                            id="arrival_time"
+                            name="arrival_time"
+                            required
+                            value="{{ request.form.get('arrival_time', '') }}"
+                        >
+                    </div>
+
+                    <div class="schedule-field">
+                        <label for="total_seats">Total Seats</label>
+                        <input
+                            type="number"
+                            id="total_seats"
+                            name="total_seats"
+                            min="1"
+                            step="1"
+                            required
+                            value="{{ request.form.get('total_seats', '') }}"
+                            placeholder="Enter total number of seats"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="schedule-form-actions">
+                    <button type="submit" class="schedule-create-button">
+                        Create Flight
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Confirmation modal -->
+    <div class="schedule-modal-overlay"
+         id="scheduleConfirmationModal"
+         aria-hidden="true">
+
+        <div class="schedule-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="scheduleModalTitle">
+
+            <h2 id="scheduleModalTitle">Confirm Flight Creation</h2>
+
+            <p class="schedule-modal-description">
+                Please review the flight information before creating it.
+            </p>
+
+            <div class="schedule-confirmation-details">
+
+                <div class="schedule-confirmation-row">
+                    <span>Airway</span>
+                    <strong>{{ airway.airway_id }}</strong>
+                </div>
+
+                <div class="schedule-confirmation-row">
+                    <span>Route</span>
+                    <strong>
+                        {{ airway.origin_code }} →
+                        {{ airway.destination_code }}
+                    </strong>
+                </div>
+
+                <div class="schedule-confirmation-row">
+                    <span>Departure</span>
+                    <strong id="confirmDeparture"></strong>
+                </div>
+
+                <div class="schedule-confirmation-row">
+                    <span>Arrival</span>
+                    <strong id="confirmArrival"></strong>
+                </div>
+
+                <div class="schedule-confirmation-row">
+                    <span>Total Seats</span>
+                    <strong id="confirmSeats"></strong>
+                </div>
+
+            </div>
+
+            <div class="schedule-modal-actions">
+                <button type="button"
+                        id="cancelSchedule"
+                        class="schedule-cancel-button">
+                    Cancel
+                </button>
+
+                <button type="button"
+                        id="confirmSchedule"
+                        class="schedule-confirm-button">
+                    Confirm
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const scheduleForm = document.getElementById("scheduleFlightForm");
+        const confirmationModal = document.getElementById(
+            "scheduleConfirmationModal"
+        );
+
+        const departureInput = document.getElementById("departure_time");
+        const arrivalInput = document.getElementById("arrival_time");
+        const seatsInput = document.getElementById("total_seats");
+
+        const cancelButton = document.getElementById("cancelSchedule");
+        const confirmButton = document.getElementById("confirmSchedule");
+
+        let flightConfirmed = false;
+
+        function formatDateTime(value) {
+            if (!value) return "";
+
+            const date = new Date(value);
+
+            return date.toLocaleString(undefined, {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+        }
+
+        function openConfirmationModal() {
+            document.getElementById("confirmDeparture").textContent =
+                formatDateTime(departureInput.value);
+
+            document.getElementById("confirmArrival").textContent =
+                formatDateTime(arrivalInput.value);
+
+            document.getElementById("confirmSeats").textContent =
+                seatsInput.value;
+
+            confirmationModal.classList.add("schedule-modal-visible");
+            confirmationModal.setAttribute("aria-hidden", "false");
+        }
+
+        function closeConfirmationModal() {
+            confirmationModal.classList.remove("schedule-modal-visible");
+            confirmationModal.setAttribute("aria-hidden", "true");
+        }
+
+        scheduleForm.addEventListener("submit", function(event) {
+            if (flightConfirmed) {
+                return;
+            }
+
+            event.preventDefault();
+
+            if (!scheduleForm.reportValidity()) {
+                return;
+            }
+
+            const departure = new Date(departureInput.value);
+            const arrival = new Date(arrivalInput.value);
+            const seats = Number(seatsInput.value);
+
+            if (
+                !departureInput.value ||
+                !arrivalInput.value ||
+                Number.isNaN(departure.getTime()) ||
+                Number.isNaN(arrival.getTime())
+            ) {
+                alert("Please enter valid departure and arrival dates.");
+                return;
+            }
+
+            if (arrival <= departure) {
+                alert("Arrival must be later than departure.");
+                arrivalInput.focus();
+                return;
+            }
+
+            if (!Number.isInteger(seats) || seats <= 0) {
+                alert("Total seats must be a positive whole number.");
+                seatsInput.focus();
+                return;
+            }
+
+            openConfirmationModal();
+        });
+
+        cancelButton.addEventListener("click", function() {
+            closeConfirmationModal();
+        });
+
+        confirmButton.addEventListener("click", function() {
+            flightConfirmed = true;
+            closeConfirmationModal();
+            scheduleForm.requestSubmit();
+        });
+
+        confirmationModal.addEventListener("click", function(event) {
+            if (event.target === confirmationModal) {
+                closeConfirmationModal();
+            }
+        });
+    </script>
+
+</body>
+</html>

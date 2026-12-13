@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Management | RifAir Admin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin_users.css') }}">
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <header class="admin-header">
+        <div class="header-content">
+            <div>
+                <span class="admin-label">ADMINISTRATION</span>
+                <h1>User Management</h1>
+                <p>View, search and manage registered accounts.</p>
+            </div>
+
+            <a href="{{ url_for('admin') }}" class="back-link">
+                ← Dashboard
+            </a>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        <!-- Generated Password Popup -->
+        {% with passwords = get_flashed_messages(category_filter=["generated_password"]) %}
+            {% if passwords %}
+
+                <div class="password-modal" id="passwordModal">
+
+                    <div class="password-modal-content">
+
+                        <div class="password-icon">✓</div>
+
+                        <h2>User Created Successfully!</h2>
+
+                        <p>
+                            The account has been created.
+                            Make sure to copy the password below.
+                            It will only be displayed once.
+                        </p>
+
+                        <div class="password-display">
+
+                            <input
+                                type="text"
+                                id="generatedPassword"
+                                value="{{ passwords[0] }}"
+                                readonly
+                            >
+
+                            <button
+                                type="button"
+                                onclick="copyGeneratedPassword()"
+                                class="copy-password-button"
+                            >
+                                Copy
+                            </button>
+
+                        </div>
+
+                        <span id="copyMessage" class="copy-message">
+                            Click Copy to save the password.
+                        </span>
+
+                        <button
+                            type="button"
+                            class="close-modal-button"
+                            onclick="closePasswordModal()"
+                        >
+                            Done
+                        </button>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+        {% endwith %}
+        <!-- Create New User -->
+        <section class="create-user-section">
+
+            <div class="create-user-heading">
+                <div>
+                    <h2>Create New User</h2>
+                    <p>Register a new account and assign its permissions.</p>
+                </div>
+            </div>
+
+            <form method="POST"
+                action="{{ url_for('admin_create_user') }}"
+                class="create-user-form"
+                id="createUserForm">
+
+                <input type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}">
+
+                <div class="form-fields">
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="user@example.com"
+                            maxlength="254"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm_email">Confirm Email Address</label>
+
+                        <input
+                            type="email"
+                            id="confirm_email"
+                            name="confirm_email"
+                            placeholder="Confirm email address"
+                            maxlength="254"
+                            required
+                        >
+
+                        <small id="emailError" class="field-error"></small>
+                    </div>
+
+                </div>
+
+                <div class="create-user-footer">
+
+                    <label class="admin-checkbox">
+                        <input
+                            type="checkbox"
+                            name="is_admin"
+                            id="is_admin"
+                        >
+
+                        <span>Grant administrator privileges</span>
+                    </label>
+
+                    <button type="submit" class="create-button">
+                        + Create User
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+            <div>
+                <h2>Registered Users</h2>
+                <p>Manage user accounts and permissions.</p>
+            </div>
+
+            <div class="user-count">
+                <span>{{ total_users }}</span>
+                <small>Matching users</small>
+            </div>
+        </section>
+
+
+        <!-- Search and Filters -->
+        <section class="toolbar">
+
+            <form method="GET"
+                  action="{{ url_for('admin_users') }}"
+                  class="search-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search by email or ID..."
+                    value="{{ search }}"
+                >
+
+                <select name="rank">
+                    <option value="all"
+                        {% if rank == 'all' %}selected{% endif %}>
+                        All users
+                    </option>
+
+                    <option value="admin"
+                        {% if rank == 'admin' %}selected{% endif %}>
+                        Administrators
+                    </option>
+
+                    <option value="Basic"
+                        {% if rank == 'Basic' %}selected{% endif %}>
+                        Basic users
+                    </option>
+                </select>
+
+                <button type="submit" class="primary-button">
+                    Search
+                </button>
+
+                <a href="{{ url_for('admin_users') }}"
+                   class="reset-button">
+                    Reset
+                </a>
+
+            </form>
+
+
+            <!-- Generate Users -->
+            <form method="POST"
+                  action="{{ url_for('admin_generate_users') }}"
+                  onsubmit="return confirm(
+                      'Are you sure you want to generate 500 random users?'
+                  );">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="generate-button">
+                    + Generate 500 users
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Users Table -->
+        <section class="table-container">
+
+            <div class="table-header">
+                <h3>User Accounts</h3>
+
+                <span>
+                    Page {{ current_page }} of {{ total_pages }}
+                </span>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Email Address</th>
+                            <th>Rank</th>
+                            <th>Registration Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for user in users %}
+
+                            <tr>
+                                <td class="user-id">
+                                    #{{ user["id"] }}
+                                </td>
+
+                                <td class="user-email">
+                                    {{ user["email"] }}
+                                </td>
+
+                                <td>
+                                    <span class="rank-badge {{ user['rank'] }}">
+                                        {{ user["rank"]|capitalize }}
+                                    </span>
+                                </td>
+
+                                <td class="date-cell">
+                                    {{ user["created_at"] or "Unknown" }}
+                                </td>
+
+                                <td>
+
+                                    {% if user["id"] != current_user_id %}
+
+                                        <form method="POST"
+                                              action="{{ url_for(
+                                                  'admin_delete_user',
+                                                  user_id=user['id']
+                                              ) }}"
+                                              onsubmit="return confirm(
+                                                  'Are you sure you want to delete user #{{ user['id'] }} ({{ user['email'] }})? This action cannot be undone.'
+                                              );">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token() }}">
+
+                                            <button type="submit"
+                                                    class="delete-button">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <span class="current-user">
+                                            Current account
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    No users found.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- Pagination -->
+        {% if total_pages > 1 %}
+
+            <nav class="pagination">
+
+                {% if current_page > 1 %}
+
+                    <a href="{{ url_for(
+                        'admin_users',
+                        page=current_page - 1,
+                        search=search,
+                        rank=rank
+                    ) }}">
+                        ← Previous
+                    </a>
+
+                {% endif %}
+
+
+                {% for page_num in range(
+                    [1, current_page - 2]|max,
+                    [total_pages + 1, current_page + 3]|min
+                ) %}
+
+                    <a href="{{ url_for(
+                        'admin_users',
+                        page=page_num,
+                        search=search,
+                        rank=rank
+                    ) }}"
+                       class="{% if page_num == current_page %}active{% endif %}">
+
+                        {{ page_num }}
+
+                    </a>
+
+                {% endfor %}
+
+
+                {% if current_page < total_pages %}
+
+                    <a href="{{ url_for(
+                        'admin_users',
+                        page=current_page + 1,
+                        search=search,
+                        rank=rank
+                    ) }}">
+                        Next →
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        {% endif %}
+
+    </main>
+
+
+    <footer class="admin-footer">
+        <p>RifAir Administration Panel</p>
+        <span>Restricted access · Authorized administrators only</span>
+        <span>CopyRights Bakr Sabban ©</span>
+    </footer>
+
+</div>
+
+<script>
+//Create user admin form
+const createUserForm = document.getElementById("createUserForm");
+
+const emailInput = document.getElementById("email");
+const confirmEmailInput = document.getElementById("confirm_email");
+
+const emailError = document.getElementById("emailError");
+
+function validateEmailFields() {
+
+    const email = emailInput.value.trim();
+    const confirmEmail = confirmEmailInput.value.trim();
+
+    emailInput.setCustomValidity("");
+    confirmEmailInput.setCustomValidity("");
+
+    emailError.textContent = "";
+
+    if (!email || !confirmEmail) {
+        return true;
+    }
+
+    if (email.toLowerCase() !== confirmEmail.toLowerCase()) {
+
+        confirmEmailInput.setCustomValidity(
+            "Email addresses do not match."
+        );
+
+        emailError.textContent = "Email addresses do not match.";
+
+        return false;
+    }
+
+    return true;
+}
+
+emailInput.addEventListener("input", validateEmailFields);
+confirmEmailInput.addEventListener("input", validateEmailFields);
+
+createUserForm.addEventListener("submit", function(event) {
+
+    emailInput.value = emailInput.value.trim();
+    confirmEmailInput.value = confirmEmailInput.value.trim();
+
+    if (!validateEmailFields()) {
+        event.preventDefault();
+        confirmEmailInput.reportValidity();
+    }
+
+});
+
+</script>
+
+<script>
+//showing generated password
+async function copyGeneratedPassword() {
+
+    const passwordInput = document.getElementById("generatedPassword");
+    const copyMessage = document.getElementById("copyMessage");
+
+    try {
+
+        await navigator.clipboard.writeText(passwordInput.value);
+
+        copyMessage.textContent = "Password copied successfully!";
+        copyMessage.style.color = "#26834a";
+
+    } catch (error) {
+
+        passwordInput.select();
+
+        const copied = document.execCommand("copy");
+
+        copyMessage.textContent = copied
+            ? "Password copied successfully!"
+            : "Copy failed. Please copy the password manually.";
+
+    }
+
+}
+
+function closePasswordModal() {
+
+    const modal = document.getElementById("passwordModal");
+
+    if (modal) {
+        modal.remove();
+    }
+
+}
+
+</script>
+
+</body>
+</html>

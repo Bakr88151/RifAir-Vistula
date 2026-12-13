@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#17466B">
+    <meta name="description" content="RifAir — Discover the North. Fly Beyond.">
+
+    <title>{% block title %}RifAir — Discover the North{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+
+    <!-- Main JavaScript -->
+    <script defer src="{{ url_for('static', filename='js/base.js') }}"></script>
+
+    {% block head %}{% endblock %}
+</head>
+
+<body class="airline">
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <a class="brand" href="{{ url_for('index') }}">
+
+            <span class="brand-mark">R</span>
+
+            <span class="brand-name">
+                Rif<span class="brand-light">Air</span>
+                <small>FLY THE NORTH</small>
+            </span>
+
+        </a>
+
+        <!-- Mobile menu button -->
+        <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="main-nav"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Navigation -->
+        <nav class="main-nav" id="main-nav">
+
+            <a href="{{ url_for('discover') }}">Discover</a>
+
+            <a href="{{ url_for('index') }}#destinations">
+                Destinations
+            </a>
+
+            <a href="/reservations">Check-in</a>
+
+            <a href="/import-itinerary">Partner sync</a>
+
+            {% if session.get('user_id') %}
+
+                <a href="/account">My trips</a>
+
+                <a class="nav-cta" href="/logout">
+                    Sign out
+                </a>
+
+            {% else %}
+
+                <a href="/login">Sign in</a>
+
+                <a class="nav-cta" href="/register">
+                    Join RifAir
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <!-- Brand -->
+            <div class="footer-brand">
+
+                <div class="footer-brand-logo">
+                    <span class="brand-mark">R</span>
+
+                    <div>
+                        <b>RifAir</b>
+                        <small>Discover the North. Fly Beyond.</small>
+                    </div>
+                </div>
+
+                <p class="footer-description">
+                    Connecting northern Morocco with the journeys
+                    that matter. Discover new horizons with RifAir.
+                </p>
+
+            </div>
+
+
+            <!-- Explore -->
+            <div class="footer-links">
+
+                <div>
+                    <h4>Explore</h4>
+                    <a href="/flights">Book a flight</a>
+                    <a href="/reservations">Online check-in</a>
+                    <a href="{{ url_for('index') }}#destinations">Destinations</a>
+                    <a href="{{ url_for('discover') }}#destinations">discover</a>
+                </div>
+
+                <div>
+                    <h4>Account</h4>
+
+                    {% if session.get('user_id') %}
+                        <a href="/account">My trips</a>
+                        <a href="/logout">Sign out</a>
+                    {% else %}
+                        <a href="/login">Sign in</a>
+                        <a href="/register">Create account</a>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <h4>Other</h4>
+                    <a href="/admin">Staff portal</a>
+                    <a href="/import-itinerary">Partner sync</a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+
+            <small>
+                © 2026 Bakr Sabban. All rights reserved.
+            </small>
+
+            <small>
+                RifAir Airways · A fictional training airline.
+            </small>
+
+        </div>
+
+    </footer>
+
+
+    <!-- PAGE-SPECIFIC JAVASCRIPT -->
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

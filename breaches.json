@@ -1,0 +1,120 @@
+
+[
+  {
+    "breachId": "UAAA",
+    "breachName": "Unauthorized Admin Access Attempt",
+    "breachSeverity": "Critical",
+    "category": "Broken Access Control",
+    "location": "All /admin/* routes.",
+    "description": "A basic user or a user who is not logged in is attempting to access admin-only privileges",
+    "prevention": "Check the session user and allow only users of rank admin to access all pages and actions that are only for admins"
+  },
+  {
+    "breachId": "WAC",
+    "breachName": "Weak Admin Credentials",
+    "breachSeverity": "Critical",
+    "category": "Identification and Authentication Failures",
+    "location": "/login",
+    "description": "Using weak admin credentials might allow an attacker to access admin-only pages and privileges",
+    "prevention": "Force strict password criteria for admins, make the password generation random, and use two-factor authentication"
+  },
+  {
+    "breachId": "IDOR-reservations",
+    "breachName": "Insecure Direct Object Reference-reservations",
+    "breachSeverity": "High",
+    "category": "Broken Access Control",
+    "location": "/reservations",
+    "description": "Allows anyone to access a user's reservation if they know their user ID, exposing the user's sensitive data",
+    "prevention": "Check if the User_ID provided in the URL matches the user_id in the session."
+  },
+  {
+    "breachId": "CSVB",
+    "breachName": "Client-Side Validation Bypass",
+    "breachSeverity": "Medium",
+    "category": "Insecure Design",
+    "location": "/checkin",
+    "description": "If a user removes the \"required\" attribute from one of the input fields, they will be able to bypass providing crucial information to complete the check-in process while still registering them as checked in in the database",
+    "prevention": "Implement back-end validation for all input fields."
+  },
+  {
+    "breachId": "CSFTVB",
+    "breachName": "Client-Side File Type Validation Bypass",
+    "breachSeverity": "Critical",
+    "category": "Unrestricted Files Upload",
+    "location": "/checkin",
+    "description": "If a user alters the \"accept\" attribute in the input field for passport, they can upload any type of file; this can allow them to upload malicious scripts to the server that can be used later to leak the user's data or hurt the server",
+    "prevention": "Implement backend validation for all uploaded data, ensuring they are of the correct formats and scanned for any threats before being stored. If a file has to be run, it should be run in a containerized environment that is isolated from any other software or stored data to ensure no cross-contamination in the worst-case scenario."
+  },
+  {
+    "breachId": "IDOR-schedule",
+    "breachName": "Insecure Direct Object Reference-schedule",
+    "breachSeverity": "High",
+    "category": "Broken Access Control",
+    "location": "/admin/flights/schedule/",
+    "description": "Allows unauthorized or low-privilege users to view, modify, or delete specific flight schedules by tampering with schedule IDs in the URL or request parameters.",
+    "prevention": "Enforce server-side role and ownership/permission checks on every flight schedule ID before returning or modifying schedule records, and log all administrative changes."
+  },
+  {
+    "breachId": "SBF",
+    "breachName": "Session Bypass / Forgery",
+    "breachSeverity": "Critical",
+    "category": "Identification and Authentication Failures",
+    "location": "/All authenticated routes",
+    "description": "A user manipulates the session cookies in order to access protected pages without authenticating first",
+    "prevention": "Validate the session on every request for a protected route, and encrypt all the session cookies and validate their entegrity and validity"
+  },
+  {
+    "breachId": "LBF",
+    "breachName": "Login BruteForce",
+    "breachSeverity": "High",
+    "category": "Identification and Authentication Failures",
+    "location": "/login",
+    "description": "An attacker might attempt to brute-force their way into an account using a dictionary attack to try multiple possible passwords in a very short time.",
+    "prevention": "Block a user from accessing the login route for a period of time after multiple wrong passwords in a short period of time"
+  },
+  {
+    "breachId": "SQLI",
+    "breachName": "SQL Injection",
+    "breachSeverity": "Critical",
+    "category": "Injection",
+    "location": "/login",
+    "description": "A user can take advantage of input fields that will have their contents used in the database to inject SQL code, which may result in unauthorized access, retrieval of data, or corruption of the database",
+    "prevention": "Validate all the contents of input fields on the backend side, and don't run any queries directly to the database; instead use the connection.execute() method with question marks in place of data coming from the user and data provided as arguments in a tuple after"
+  },
+  {
+    "breachId": "MSA",
+    "breachName": "Mass Assignment Attempt",
+    "breachSeverity": "High",
+    "category": "Broken Access Control",
+    "location": "/checkin",
+    "description": "A user can add more HTML tags in a form by editing the code in the inspect tab; this can allow more data to be inserted into the database",
+    "prevention": "Always extract needed data individually and assign them to local variables before using as arguments in queries instead of mass-using all the data provided"
+  },
+  {
+    "breachId": "CSRF",
+    "breachName": "Cross-Site Request Forgery",
+    "breachSeverity": "High",
+    "category": "Insecure Design",
+    "location": "All routes with forms",
+    "description": "A user is manipulated into making a fake request (for example to change account details or cancel bookings).",
+    "prevention": "Use anti-CSRF tokens – inserting these into all forms. Check sources of requests and set cookies to be 'SameSite' secure."
+  },
+  {
+    "breachId": "PTB-FILE",
+    "breachName": "File Path Traversal Attempt",
+    "breachSeverity": "Critical",
+    "category": "Path Traversal",
+    "location": "/logs /config",
+    "description": "A user might attempt to access data they are not allowed to access by visiting its path",
+    "prevention": "Have the server only serve specific routes using @app.route(''), and protect specific sensitive routes by making accessing them impossible; leave only the data that must stay on the same server as the app such as the log and configuration files, store everything else in another location to protect against cross-contamination"
+  },
+  {
+    "breachId": "XSS",
+    "breachName": "Cross-Site Scripting Attempt",
+    "breachSeverity": "High",
+    "category": "Injection",
+    "location": "/login",
+    "description": "A user can submit HTML or JS code that is intended to run in another user's machine when displayed",
+    "prevention": "Implement Content Security Policy and validate data on the backend side"
+  }
+]

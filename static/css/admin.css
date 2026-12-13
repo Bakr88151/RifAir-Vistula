@@ -1,0 +1,277 @@
+/* General */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f5f8;
+    color: #202b3c;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.admin-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Header */
+
+.admin-header {
+    background: #142b45;
+    color: white;
+    padding: 35px 7%;
+    border-bottom: 4px solid #2878b8;
+}
+
+.header-content {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.admin-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #80b9e8;
+    margin-bottom: 12px;
+}
+
+.admin-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.admin-header p {
+    color: #c2cfdd;
+    font-size: 14px;
+}
+
+.back-link {
+    border: 1px solid #60758b;
+    padding: 11px 17px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: white;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.back-link:hover {
+    background: #ffffff;
+    color: #142b45;
+}
+
+
+/* Main */
+
+.admin-main {
+    width: 86%;
+    max-width: 1250px;
+    margin: 45px auto;
+    flex: 1;
+}
+
+.welcome-section {
+    margin-bottom: 28px;
+}
+
+.welcome-section h2 {
+    font-size: 22px;
+    color: #192e46;
+    margin-bottom: 9px;
+}
+
+.welcome-section p {
+    color: #748093;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Dashboard Grid */
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.admin-card {
+    background: white;
+    border: 1px solid #e1e6ed;
+    border-radius: 9px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    min-height: 225px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.admin-card:hover {
+    transform: translateY(-4px);
+    border-color: #9abbd8;
+    box-shadow: 0 8px 24px rgba(20, 43, 69, 0.09);
+}
+
+
+/* Card Icon */
+
+.card-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+    background: #eaf2f9;
+    color: #24699e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.card-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+
+/* Card Content */
+
+.card-content {
+    flex: 1;
+}
+
+.card-content h3 {
+    font-size: 18px;
+    color: #1c3048;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #748093;
+    max-width: 390px;
+}
+
+
+/* Card Footer */
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #edf0f4;
+    margin-top: 22px;
+    padding-top: 15px;
+    color: #286f9f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.arrow {
+    font-size: 19px;
+    transition: transform 0.2s ease;
+}
+
+.admin-card:hover .arrow {
+    transform: translateX(5px);
+}
+
+
+/* Footer */
+
+.admin-footer {
+    border-top: 1px solid #e0e5eb;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    color: #788496;
+    font-size: 12px;
+}
+
+.admin-footer p {
+    font-weight: 600;
+    color: #44546a;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .admin-header {
+        padding: 28px 6%;
+    }
+
+    .header-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-header h1 {
+        font-size: 27px;
+    }
+
+    .admin-main {
+        width: 88%;
+        margin: 32px auto;
+    }
+
+    .admin-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .admin-card {
+        min-height: 210px;
+    }
+
+    .admin-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 6%;
+    }
+}
+
+
+@media (max-width: 400px) {
+
+    .admin-header h1 {
+        font-size: 24px;
+    }
+
+    .welcome-section h2 {
+        font-size: 20px;
+    }
+
+    .admin-card {
+        padding: 20px;
+    }
+
+    .admin-footer {
+        font-size: 11px;
+    }
+
+}

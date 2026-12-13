@@ -1,0 +1,343 @@
+
+.checkin-page {
+    width: 100%;
+    padding: 45px 20px 70px;
+    box-sizing: border-box;
+}
+
+.checkin-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.checkin-header {
+    margin-bottom: 30px;
+}
+
+.checkin-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--primary-color, #2563eb);
+    margin-bottom: 10px;
+}
+
+.checkin-header h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    margin: 0 0 10px;
+}
+
+.checkin-header p {
+    color: var(--text-secondary, #777);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Flight details */
+
+.flight-details {
+    background: var(--card-background, #fff);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.section-heading h2,
+.form-heading h2 {
+    font-size: 19px;
+    margin: 0;
+}
+
+.flight-code {
+    background: var(--secondary-background, #f3f4f6);
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.flight-route {
+    display: grid;
+    grid-template-columns: 1fr 100px 1fr;
+    align-items: center;
+    gap: 15px;
+}
+
+.route-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-secondary, #888);
+}
+
+.route-point h3 {
+    font-size: 21px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.route-point p {
+    font-size: 13px;
+    color: var(--text-secondary, #777);
+    margin: 0;
+}
+
+.route-point.destination {
+    text-align: right;
+}
+
+.route-connector {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.route-connector span {
+    width: 8px;
+    height: 8px;
+    border: 2px solid var(--primary-color, #2563eb);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.route-line {
+    flex: 1;
+    border-top: 2px dashed var(--border-color, #d1d5db);
+}
+
+.reservation-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+.reservation-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.reservation-info span {
+    font-size: 12px;
+    color: var(--text-secondary, #777);
+}
+
+.reservation-info strong {
+    font-size: 14px;
+}
+
+/* Form */
+
+.checkin-form-section {
+    background: var(--card-background, #fff);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.form-heading {
+    margin-bottom: 25px;
+}
+
+.form-heading p {
+    color: var(--text-secondary, #777);
+    font-size: 14px;
+    margin: 8px 0 0;
+}
+
+.checkin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.name-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group > label:first-child {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid var(--border-color, #d1d5db);
+    border-radius: 8px;
+    background: var(--input-background, transparent);
+    color: var(--text-color, inherit);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input[type="text"]:focus {
+    border-color: var(--primary-color, #2563eb);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+#passport {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+}
+
+.upload-area {
+    min-height: 155px;
+    box-sizing: border-box;
+    border: 2px dashed var(--border-color, #d1d5db);
+    border-radius: 10px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 9px;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.upload-area:hover,
+.upload-area:focus-within {
+    border-color: var(--primary-color, #2563eb);
+    background: var(--secondary-background, #f8fafc);
+}
+
+.upload-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--secondary-background, #f3f4f6);
+    font-size: 22px;
+    color: var(--primary-color, #2563eb);
+}
+
+.upload-area strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.upload-area span:not(.upload-icon) {
+    font-size: 13px;
+    color: var(--text-secondary, #777);
+}
+
+.upload-area small {
+    font-size: 11px;
+    color: var(--text-secondary, #888);
+}
+
+.upload-area.file-selected {
+    border-color: var(--primary-color, #2563eb);
+    background: var(--secondary-background, #f8fafc);
+}
+
+.checkin-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    border-radius: 8px;
+    background: var(--secondary-background, #f3f4f6);
+    font-size: 13px;
+    color: var(--text-secondary, #666);
+}
+
+.checkin-notice p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.checkin-notice span {
+    font-size: 16px;
+}
+
+.checkin-submit {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    padding: 15px 20px;
+    background: var(--primary-color, #2563eb);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.checkin-submit:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .checkin-page {
+        padding: 30px 14px 45px;
+    }
+
+    .flight-details,
+    .checkin-form-section {
+        padding: 18px;
+    }
+
+    .flight-route {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .route-connector {
+        width: 75px;
+        margin: 0 0 0 3px;
+    }
+
+    .route-point.destination {
+        text-align: left;
+    }
+
+    .name-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation-info {
+        gap: 20px;
+    }
+
+    .section-heading {
+        margin-bottom: 22px;
+    }
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Management | RifAir Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_flights.css') }}">
+</head>
+<body>
+<div class="af-container">
+
+    <header class="af-header">
+        <div class="af-header-content">
+            <div>
+                <span class="af-admin-label">ADMINISTRATION</span>
+                <h1>Flight Management</h1>
+                <p>Search, review and manage scheduled flights.</p>
+            </div>
+            <a href="{{ url_for('admin') }}" class="af-back-link">← Dashboard</a>
+        </div>
+    </header>
+
+    <main class="af-main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="af-flash-container">
+                    {% for category, message in messages %}
+                        <div class="af-flash-message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="af-page-heading">
+            <div>
+                <h2>Available Flights</h2>
+                <p>Filter flights by airway or departure date. Each page contains up to 50 records.</p>
+            </div>
+            <div class="af-count">
+                <span>{{ total_flights }}</span>
+                <small>Matching flights</small>
+            </div>
+        </section>
+
+        <section class="af-filter-section">
+            <div class="af-filter-heading">
+                <h3>Find Flights</h3>
+                <p>All filters can be combined.</p>
+            </div>
+
+            <form method="GET" action="{{ url_for('admin_flights') }}" class="af-filter-form">
+                <div class="af-filter-grid">
+                    <div class="af-form-group af-airway-select-group">
+                        <label for="airway">Airway route</label>
+                        <select name="airway" id="airway">
+                            <option value="">All airways</option>
+                            {% for airway in airways %}
+                                <option value="{{ airway['id'] }}"
+                                    {% if selected_airway == airway['id']|string %}selected{% endif %}>
+                                    {{ airway['origin_city'] }} ({{ airway['origin_code'] }})
+                                    → {{ airway['destination_city'] }} ({{ airway['destination_code'] }})
+                                    ({{ airway['airway_id'] }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="af-form-group">
+                        <label for="airway_code">Airway ID</label>
+                        <input
+                            type="text"
+                            id="airway_code"
+                            name="airway_code"
+                            value="{{ airway_code }}"
+                            placeholder="e.g. TEWA001235"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="af-form-group">
+                        <label for="date_filter">Departure date filter</label>
+                        <select name="date_filter" id="date_filter">
+                            <option value="">No date filter</option>
+                            <option value="after" {% if date_filter == 'after' %}selected{% endif %}>After date</option>
+                            <option value="before" {% if date_filter == 'before' %}selected{% endif %}>Before date</option>
+                            <option value="on" {% if date_filter == 'on' %}selected{% endif %}>On date</option>
+                        </select>
+                    </div>
+
+                    <div class="af-form-group">
+                        <label for="date_value">Date</label>
+                        <input type="date" id="date_value" name="date_value" value="{{ date_value }}">
+                    </div>
+                </div>
+
+                <div class="af-filter-footer">
+                    <p class="af-filter-note">Date filtering is based on the flight's departure date.</p>
+                    <div class="af-filter-actions">
+                        <a href="{{ url_for('admin_flights') }}" class="af-reset-button">Reset filters</a>
+                        <button type="submit" class="af-search-button">Search flights</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="af-table-container">
+            <div class="af-table-header">
+                <h3>Flight Records</h3>
+                <span>Page {{ current_page }} of {{ total_pages }}</span>
+            </div>
+
+            <div class="af-table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Flight ID</th>
+                            <th>Airway</th>
+                            <th>Route</th>
+                            <th>Departure</th>
+                            <th>Arrival</th>
+                            <th>Seats</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for flight in flights %}
+                        <tr>
+                            <td class="af-db-id">#{{ flight['id'] }}</td>
+                            <td>
+                                <span class="af-airway-id">{{ flight['airway_code'] }}</span>
+                            </td>
+                            <td class="af-route-cell">
+                                <strong>{{ flight['origin_city'] }} ({{ flight['origin_code'] }})</strong>
+                                <span class="af-route-arrow">→</span>
+                                <strong>{{ flight['destination_city'] }} ({{ flight['destination_code'] }})</strong>
+                            </td>
+                            <td class="af-date-cell">{{ flight['departure_time'] }}</td>
+                            <td class="af-date-cell">{{ flight['arrival_time'] }}</td>
+                            <td class="af-seats-cell">
+                                <strong>{{ flight['available_seats'] }}</strong>
+                                <span>/ {{ flight['total_seats'] }} available</span>
+                            </td>
+                            <td>
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('admin_delete_flight', flight_id=flight['id']) }}"
+                                    onsubmit="return confirm('Delete flight #{{ flight['id'] }} on airway {{ flight['airway_code'] }}? This will also delete its passenger reservations. This action cannot be undone.');"
+                                >
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="page" value="{{ current_page }}">
+                                    <input type="hidden" name="airway" value="{{ selected_airway }}">
+                                    <input type="hidden" name="airway_code" value="{{ airway_code }}">
+                                    <input type="hidden" name="date_filter" value="{{ date_filter }}">
+                                    <input type="hidden" name="date_value" value="{{ date_value }}">
+                                    <button type="submit" class="af-delete-button">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="af-empty-state">No flights match the selected filters.</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        {% if total_pages > 1 %}
+            <nav class="af-pagination" aria-label="Flight pages">
+                {% if current_page > 1 %}
+                    <a href="{{ url_for('admin_flights', page=current_page - 1, airway=selected_airway, airway_code=airway_code, date_filter=date_filter, date_value=date_value) }}">← Previous</a>
+                {% endif %}
+
+                {% for page_num in range([1, current_page - 2]|max, [total_pages + 1, current_page + 3]|min) %}
+                    <a
+                        href="{{ url_for('admin_flights', page=page_num, airway=selected_airway, airway_code=airway_code, date_filter=date_filter, date_value=date_value) }}"
+                        class="{% if page_num == current_page %}active{% endif %}"
+                        {% if page_num == current_page %}aria-current="page"{% endif %}
+                    >{{ page_num }}</a>
+                {% endfor %}
+
+                {% if current_page < total_pages %}
+                    <a href="{{ url_for('admin_flights', page=current_page + 1, airway=selected_airway, airway_code=airway_code, date_filter=date_filter, date_value=date_value) }}">Next →</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </main>
+
+    <footer class="af-footer">
+        <p>RifAir Administration Panel</p>
+        <span>Restricted access · Authorized administrators only</span>
+        <span>CopyRights Bakr Sabban ©</span>
+    </footer>
+</div>
+</body>
+</html>

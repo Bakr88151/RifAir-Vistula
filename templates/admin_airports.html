@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Airport Management | RifAir Admin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin_users.css') }}">
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <header class="admin-header">
+        <div class="header-content">
+            <div>
+                <span class="admin-label">ADMINISTRATION</span>
+                <h1>Airport Management</h1>
+                <p>Create, view and manage registered airports.</p>
+            </div>
+
+            <a href="{{ url_for('admin') }}" class="back-link">
+                ← Dashboard
+            </a>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- Create Airport -->
+        <section class="create-user-section">
+
+            <div class="create-user-heading">
+                <div>
+                    <h2>Add New Airport</h2>
+                    <p>Register a new airport by entering its city and three-letter airport code.</p>
+                </div>
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('admin_airports') }}"
+                  class="create-user-form"
+                  id="createAirportForm">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div class="form-fields">
+
+                    <div class="form-group">
+                        <label for="city_name">City Name</label>
+
+                        <input
+                            type="text"
+                            id="city_name"
+                            name="city_name"
+                            placeholder="e.g. New York"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="airport_code">Airport Code</label>
+
+                        <input
+                            type="text"
+                            id="airport_code"
+                            name="airport_code"
+                            placeholder="e.g. JFK"
+                            minlength="3"
+                            maxlength="3"
+                            pattern="[A-Za-z]{3}"
+                            title="Airport code must contain exactly three letters."
+                            autocomplete="off"
+                            required
+                        >
+
+                        <small id="airportCodeError" class="field-error"></small>
+                    </div>
+
+                </div>
+
+                <div class="create-user-footer">
+                    <span></span>
+
+                    <button type="submit" class="create-button">
+                        + Create Airport
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Airport List Heading -->
+        <section class="page-heading">
+
+            <div>
+                <h2>Registered Airports</h2>
+                <p>View and search registered airports.</p>
+            </div>
+
+            <div class="user-count">
+                <span>{{ total }}</span>
+                <small>Matching airports</small>
+            </div>
+
+        </section>
+
+
+        <!-- Search -->
+        <section class="toolbar">
+
+            <form method="GET"
+                  action="{{ url_for('admin_airports') }}"
+                  class="search-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search by city, airport code or ID..."
+                    value="{{ search }}"
+                >
+
+                <button type="submit" class="primary-button">
+                    Search
+                </button>
+
+                <a href="{{ url_for('admin_airports') }}"
+                   class="reset-button">
+                    Reset
+                </a>
+
+            </form>
+
+        </section>
+
+
+        <!-- Airports Table -->
+        <section class="table-container">
+
+            <div class="table-header">
+                <h3>Airport Records</h3>
+
+                <span>
+                    Page {{ page }} of {{ total_pages if total_pages > 0 else 1 }}
+                </span>
+            </div>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>City Name</th>
+                            <th>Airport Code</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for airport in airports %}
+
+                            <tr>
+                                <td class="user-id">
+                                    #{{ airport["id"] }}
+                                </td>
+
+                                <td class="user-email">
+                                    {{ airport["city_name"] }}
+                                </td>
+
+                                <td>
+                                    <span class="rank-badge admin">
+                                        {{ airport["airport_code"] }}
+                                    </span>
+                                </td>
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+                                <td colspan="3" class="empty-state">
+                                    No airports found.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Pagination -->
+        {% if total_pages > 1 %}
+
+            <nav class="pagination">
+
+                {% if page > 1 %}
+
+                    <a href="{{ url_for(
+                        'admin_airports',
+                        page=page - 1,
+                        search=search
+                    ) }}">
+                        ← Previous
+                    </a>
+
+                {% endif %}
+
+
+                {% for page_num in range(
+                    [1, page - 2]|max,
+                    [total_pages + 1, page + 3]|min
+                ) %}
+
+                    <a href="{{ url_for(
+                        'admin_airports',
+                        page=page_num,
+                        search=search
+                    ) }}"
+                       class="{% if page_num == page %}active{% endif %}">
+
+                        {{ page_num }}
+
+                    </a>
+
+                {% endfor %}
+
+
+                {% if page < total_pages %}
+
+                    <a href="{{ url_for(
+                        'admin_airports',
+                        page=page + 1,
+                        search=search
+                    ) }}">
+                        Next →
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        {% endif %}
+
+    </main>
+
+
+    <footer class="admin-footer">
+        <p>RifAir Administration Panel</p>
+        <span>Restricted access · Authorized administrators only</span>
+        <span>CopyRights Bakr Sabban ©</span>
+    </footer>
+
+</div>
+
+
+<script>
+    // Airport code validation and automatic uppercase conversion
+
+    const createAirportForm = document.getElementById("createAirportForm");
+    const airportCodeInput = document.getElementById("airport_code");
+    const airportCodeError = document.getElementById("airportCodeError");
+
+    airportCodeInput.addEventListener("input", function () {
+
+        this.value = this.value.toUpperCase().replace(/[^A-Z]/g, "");
+
+        airportCodeError.textContent = "";
+        airportCodeInput.setCustomValidity("");
+
+    });
+
+
+    createAirportForm.addEventListener("submit", function (event) {
+
+        airportCodeInput.value = airportCodeInput.value.trim().toUpperCase();
+
+        if (!/^[A-Z]{3}$/.test(airportCodeInput.value)) {
+
+            event.preventDefault();
+
+            airportCodeInput.setCustomValidity(
+                "Airport code must contain exactly three letters."
+            );
+
+            airportCodeError.textContent =
+                "Airport code must contain exactly three letters.";
+
+            airportCodeInput.reportValidity();
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
