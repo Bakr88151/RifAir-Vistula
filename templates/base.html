@@ -65,8 +65,6 @@
 
             <a href="/reservations">Check-in</a>
 
-            <a href="/import-itinerary">Partner sync</a>
-
             {% if session.get('user_id') %}
 
                 <a href="/account">My trips</a>
@@ -142,14 +140,12 @@
                         <a href="/logout">Sign out</a>
                     {% else %}
                         <a href="/login">Sign in</a>
-                        <a href="/register">Create account</a>
                     {% endif %}
                 </div>
 
                 <div>
                     <h4>Other</h4>
                     <a href="/admin">Staff portal</a>
-                    <a href="/import-itinerary">Partner sync</a>
                 </div>
 
             </div>
