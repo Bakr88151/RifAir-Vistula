@@ -5,7 +5,6 @@ from dotenv import load_dotenv
 from pathlib import Path
 import math
 from urllib.parse import urlencode
-import libinjection
 import time
 import threading
 # Load .env from the same directory as app.py
@@ -48,11 +47,12 @@ app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SECURE=True,  # Requires HTTPS
     SESSION_COOKIE_SAMESITE="Lax",
-    PERMANENT_SESSION_LIFETIME=1800
+    PERMANENT_SESSION_LIFETIME=1800 #30 minutes 
 )
 
 # Enable CSRF protection.
 csrf = CSRFProtect(app)
+
 @app.errorhandler(CSRFError)
 def handle_csrf_error(error):
     return redirect(url_for("breach_display", breach_ID="CSRF"))
@@ -623,13 +623,8 @@ def book():
 # ============================================================
 
 @app.route('/reservations')
+@login_required
 def reservations():
-
-    # Check if the user is logged in
-    if 'user_id' not in session:
-        flash("Please log in to view your reservations.", "error")
-        return redirect(url_for('login'))
-
     # Redirect to the user's personal reservations page
     return redirect(
         url_for('user_reservations', user_id=session['user_id'])
@@ -637,12 +632,8 @@ def reservations():
 
 
 @app.route('/reservations/<int:user_id>')
+@login_required
 def user_reservations(user_id):
-
-    # Check authentication
-    if 'user_id' not in session:
-        flash("Please log in to continue.", "error")
-        return redirect(url_for('login'))
 
     # Prevent users from accessing another user's reservations
     if user_id != session['user_id']:

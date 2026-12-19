@@ -86,7 +86,6 @@ def validate_email(email):
 def validate_password(password):
     """
     Validate the strength of a newly created password.
-
     Requirements:
     - Must be a string.
     - Must contain at least 8 characters.
@@ -95,7 +94,6 @@ def validate_password(password):
     - Must contain at least one uppercase letter.
     - Must contain at least one digit.
     - Must contain at least one special character.
-
     Returns:
         bool: True if the password meets all requirements,
               otherwise False.
